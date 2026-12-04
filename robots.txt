@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://tahmaamin333-crypto.github.io/shams-elnile/sitemap.xml
