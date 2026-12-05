@@ -24,7 +24,7 @@ function sendLead(btn){
   var kind=box.getAttribute('data-kind');
   var typeMap={'home-page':'مش متأكد','homes':'منزل','farms':'مزرعة','factories':'مصنع','shops':'محل تجاري'};
   var d={779687963:name,1868202012:phone,966196098:gov,1091993166:'[طلب من الموقع - '+kind+'] '+note};
-  if(typeMap[kind])d[86141184]=typeMap[kind];
+  d[86141184]=typeMap[kind]||'مش متأكد';
   btn.disabled=true;
   post(d).then(function(){
     track('lead_'+kind);
