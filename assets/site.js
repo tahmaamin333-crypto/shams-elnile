@@ -1,4 +1,4 @@
-var FORM='https://docs.google.com/forms/d/e/1FAIpQLSdn8ykPKe0kWpM3DpKthZlUvktcmZojwLkgWlPw3ECjT3xiMg/formResponse';
+var FORM='https://script.google.com/macros/s/AKfycbx278OjIN86hqEsf5VQKZEYnmzR_diowD6TLsgbaK6A3Q3LTC0LqWzqkdyNPZa_eFKm/exec';
 var WAN='201111201009';
 var GOVS=["القاهرة","الجيزة","الإسكندرية","الدقهلية","البحر الأحمر","البحيرة","الفيوم","الغربية","الإسماعيلية","المنوفية","المنيا","القليوبية","الوادي الجديد","السويس","أسوان","أسيوط","بني سويف","بورسعيد","دمياط","الشرقية","جنوب سيناء","كفر الشيخ","مطروح","الأقصر","قنا","شمال سيناء","سوهاج"];
 var KIND={home:'منزل',farm:'مزرعة',factory:'مصنع',shop:'محل تجاري'};
@@ -10,8 +10,13 @@ function okPhone(p){return /^01[0125]\d{8}$/.test(p)}
 function billBucket(b){if(b<200)return 'أقل من 200';if(b<=500)return '200 - 500';if(b<=1000)return '500 - 1000';if(b<=2000)return '1000 - 2000';if(b<=5000)return '2000 - 5000';return 'أكثر من 5000'}
 function post(d){
   var fd=new URLSearchParams();
-  for(var k in d){if(d[k]!==''&&d[k]!=null)fd.append('entry.'+k,d[k])}
-  return fetch(FORM,{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:fd.toString()});
+  for(var k in d){if(d[k]!==''&&d[k]!=null)fd.append(k,d[k])}
+  return fetch(FORM,{method:'POST',body:fd.toString(),headers:{'Content-Type':'application/x-www-form-urlencoded'}}).then(function(r){
+    return r.json().then(function(j){
+      if(!r.ok||!j||j.ok!==true)throw new Error('bad_response');
+      return j;
+    });
+  });
 }
 function track(n){try{if(window.gtag)gtag('event',n);if(window.plausible)plausible(n)}catch(e){}}
 function sendLead(btn){
@@ -23,8 +28,7 @@ function sendLead(btn){
   if(!gov){err.textContent='اختار المحافظة.';return}
   var kind=box.getAttribute('data-kind');
   var typeMap={'home-page':'مش متأكد','homes':'منزل','farms':'مزرعة','factories':'مصنع','shops':'محل تجاري'};
-  var d={779687963:name,1868202012:phone,966196098:gov,1091993166:'[طلب من الموقع - '+kind+'] '+note};
-  d[86141184]=typeMap[kind]||'مش متأكد';
+  var d={name:name,phone:phone,city:gov,message:'[طلب من الموقع - '+kind+' - '+(typeMap[kind]||'مش متأكد')+'] '+note,page:location.pathname};
   btn.disabled=true;
   post(d).then(function(){
     track('lead_'+kind);
