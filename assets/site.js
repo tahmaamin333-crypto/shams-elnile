@@ -94,3 +94,14 @@ function sendCalc(){
       d.appendChild(p);d.appendChild(b);return d.outerHTML}).join('');
     $('reviews').style.display='block'}).catch(function(){})}
 })();
+
+(function(){
+  try{
+    var F='https://www.facebook.com/profile.php?id=61589992235888';
+    var fl=document.querySelector('footer .fl');
+    if(fl&&!fl.querySelector('a[href*="facebook.com"]')){
+      var a=document.createElement('a');a.href=F;a.target='_blank';a.rel='noopener';a.textContent='صفحتنا على فيسبوك';
+      fl.appendChild(document.createTextNode(' · '));fl.appendChild(a);
+    }
+  }catch(e){}
+})();
