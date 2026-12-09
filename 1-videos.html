@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23f5b301'/%3E%3Ccircle cx='16' cy='16' r='9' fill='%23ffd54a'/%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>فيديوهات الطاقة الشمسية | شمس النيل</title>
+<meta name="description" content="سلسلة حلقات شمس النيل عن الطاقة الشمسية: الكهرباء والتيار والجهد والإنفرتر والبطاريات وحساب المنظومة، فيديو ورا فيديو.">
+<link rel="canonical" href="https://tahmaamin333-crypto.github.io/shams-elnile/videos.html">
+<meta property="og:title" content="فيديوهات الطاقة الشمسية | شمس النيل">
+<meta property="og:description" content="سلسلة حلقات شمس النيل عن الطاقة الشمسية، فيديو ورا فيديو.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="assets/site.css?v=1">
+<style>
+.vsec{margin:30px 0 10px;font-size:22px;color:var(--navy)}
+.vsoon{aspect-ratio:auto;max-width:none;height:auto;background:#eef2f8;color:var(--mut);display:flex;align-items:center;justify-content:center;padding:16px;font-weight:700;border:2px dashed #cfd8e6}
+.card.les .note{color:var(--mut);font-size:15px}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="index.html"><i></i> شمس النيل</a>
+  <nav class="nav"><a href="index.html">الرئيسية</a><a href="services.html">خدماتنا</a><a href="homes.html">منازل</a><a href="farms.html">مزارع وآبار</a><a href="factories.html">مصانع</a><a href="shops.html">محلات</a><a href="products.html">المنتجات</a><a href="lessons.html">دروس</a><a href="videos.html" class="on">فيديوهات</a><a href="articles.html">مقالات</a><a href="faq.html">أسئلة</a></nav>
+  <a class="call" href="tel:+201111201009">اتصل: 01111201009</a>
+</div></header>
+
+<div class="hero small"><div class="wrap one"><div><h1>فيديوهات شمس النيل</h1><p>سلسلة حلقات قصيرة عن الطاقة الشمسية من الأول للآخر: الكهرباء، الألواح، الإنفرتر، البطاريات، وحساب المنظومة.</p><div class="btns"><a class="btn y" target="_blank" rel="noopener" href="https://www.youtube.com/@shamsalnile.solar2">القناة على يوتيوب</a><a class="btn o" href="lessons.html">الدروس المكتوبة</a></div></div></div></div>
+
+<section><div class="wrap">
+<p class="note" id="vstat">الحلقات بتترفع على القناة دلوقتي. أول ما ينزل رابط الحلقة بيظهر هنا على طول.</p>
+<div id="vwrap"><p class="note">جاري التحميل…</p></div>
+<noscript><p class="note">شغّل الجافاسكريبت عشان تشوف الحلقات، أو اتفرج عليها على <a href="https://www.youtube.com/@shamsalnile.solar2">قناة شمس النيل</a>.</p></noscript>
+</div></section>
+
+<script>
+(function(){
+  function esc(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+  function card(v){
+    var media, btn='';
+    if(v.youtube_id){
+      media='<div class="vid short"><iframe src="https://www.youtube-nocookie.com/embed/'+esc(v.youtube_id)+'" title="'+esc(v.title)+'" loading="lazy" allowfullscreen></iframe></div>';
+      btn='<div class="btns" style="margin-top:10px"><a class="btn o3" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v='+esc(v.youtube_id)+'">شوفه على يوتيوب</a></div>';
+    }else{
+      media='<div class="vid vsoon"><span>قريب</span></div>';
+    }
+    return '<div class="card les">'+media+'<h3>'+esc(v.title)+'</h3><p class="note">'+esc(v.desc)+'</p>'+btn+'</div>';
+  }
+  fetch('videos.json?v='+Math.floor(Date.now()/300000)).then(function(r){return r.json()}).then(function(d){
+    var list=(d&&d.videos)||[], out='', sec=null, live=0;
+    for(var i=0;i<list.length;i++){ if(list[i].youtube_id) live++; }
+    for(var i=0;i<list.length;i++){
+      var v=list[i];
+      if(v.section && v.section!==sec){ sec=v.section; out+='<h2 class="vsec">'+esc(sec)+'</h2><div class="grid c2">'; }
+      else if(i===0){ out+='<div class="grid c2">'; }
+      out+=card(v);
+      var next=list[i+1];
+      if(!next || (next.section && next.section!==sec)) out+='</div>';
+    }
+    document.getElementById('vwrap').innerHTML = out || '<p class="note">الحلقات لسه بتترفع. ارجع قريب.</p>';
+    document.getElementById('vstat').textContent = live
+      ? (live+' حلقة متاحة دلوقتي من أصل '+list.length+'. الباقي بينزل بالترتيب.')
+      : ('السلسلة كلها '+list.length+' حلقة، والرفع شغال دلوقتي. أول ما ينزل رابط الحلقة بيظهر هنا على طول.');
+  }).catch(function(){
+    document.getElementById('vwrap').innerHTML='<p class="note">مش قادرين نحمّل قائمة الحلقات دلوقتي. اتفرج عليها على <a href="https://www.youtube.com/@shamsalnile.solar2">قناة شمس النيل</a>.</p>';
+  });
+})();
+</script>
+
+<footer><div class="wrap">
+  <p><b>شمس النيل للطاقة الشمسية</b> · أمين سيد أمين · القاهرة والجيزة · <a href="tel:+201111201009" dir="ltr">01111201009</a></p>
+  <p class="fl"><a href="warranty.html">الضمان وما بعد البيع</a> · <a href="coverage.html">مناطق الخدمة</a> · <a href="calculator.html">الحاسبة</a> · <a href="privacy.html">الخصوصية</a> · <a href="https://www.youtube.com/@shamsalnile.solar2" target="_blank" rel="noopener">قناة يوتيوب</a></p>
+  <p>© شمس النيل للطاقة الشمسية</p>
+</div></footer>
+<div class="float">
+  <a style="background:var(--green)" href="https://wa.me/201111201009?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D9%85%D8%B9%D8%A7%D9%8A%D9%86%D8%A9%20%D9%85%D8%AC%D8%A7%D9%86%D9%8A%D8%A9%20%D9%84%D9%84%D8%B7%D8%A7%D9%82%D8%A9%20%D8%A7%D9%84%D8%B4%D9%85%D8%B3%D9%8A%D8%A9" target="_blank" rel="noopener">واتساب</a>
+  <a style="background:var(--navy2)" href="tel:+201111201009">اتصال</a>
+</div>
+<script src="assets/site.js?v=1"></script>
+</body>
+</html>
