@@ -83,6 +83,7 @@
 .empty{background:#fff;border-radius:14px;padding:24px;text-align:center;color:#5b6b82}
 @media(min-width:760px){.pgrid{grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}}
 </style>
+<meta name="robots" content="noindex,nofollow">
 </head>
 <body>
 <header class="top"><div class="wrap">
@@ -92,10 +93,20 @@
 </div></header>
 <div class="hero small"><div class="wrap one"><div><h1>تحرير أسعار المتجر</h1><p>عدّل الأسعار هنا، بعدين نزّل الملف وارفعه على جيت هاب — كده التغيير يظهر على الموقع.</p></div></div></div>
 <section class="shopwrap"><div class="wrap">
+  <div id="gate" style="max-width:420px;margin:30px auto;background:#fff;border-radius:16px;padding:22px;text-align:center">
+    <h2 style="font-size:19px;margin-bottom:6px">الصفحة دي مقفولة</h2>
+    <p class="note" style="margin-bottom:14px">اكتب كلمة السر عشان تفتح محرّر الأسعار.</p>
+    <input id="gpw" type="password" autocomplete="current-password" style="width:100%;padding:12px 14px;border:1.5px solid #cfd8e6;border-radius:12px;font-family:inherit;font-size:16px;text-align:center" placeholder="كلمة السر">
+    <button class="btn g" id="gbtn" style="width:100%;margin-top:10px">افتح</button>
+    <div id="gerr" style="color:#c0392b;font-size:14px;margin-top:10px;display:none">كلمة السر غلط.</div>
+    <p class="note" style="margin-top:16px;font-size:12px;line-height:1.7">تحذير: الحماية دي بتمنع الفضولي بس — مش حماية حقيقية. أي حد بيفتح كود الصفحة يقدر يشوف الفكرة ويحاول يتخطاها. اللي بيحمي أسعار الموقع فعلاً إن أي تعديل لازم يترفع على حساب جيت هاب أمين، واللي مش داخل على الحساب ما يقدرش يغيّر حاجة على الموقع.</p>
+  </div>
+  <div id="ed" style="display:none">
   <div class="stools"><input type="search" id="aq" placeholder="ابحث…"><button class="btn g" id="exp">نزّل products.json</button><a class="btn o3" href="shop.html">شوف المتجر</a></div>
   <p class="note" id="status"></p>
   <div id="table"><p class="note">جاري التحميل…</p></div>
   <p class="note" style="margin-top:16px">الخطوة اللي بعد التنزيل: افتح <a href="https://github.com/tahmaamin333-crypto/shams-elnile/upload/main" target="_blank" rel="noopener">رفع الملفات على جيت هاب</a> وارفع products.json مكان القديم، وبعد دقيقة يبقى الموقع اتحدّث.</p>
+</div>
 </div></section>
 <footer><div class="wrap">
   <p><b>شمس النيل للطاقة الشمسية</b> · أمين سيد أمين · القاهرة والجيزة · <a href="tel:+201111201009" dir="ltr">01111201009</a></p>
@@ -109,6 +120,11 @@
 <script src="assets/shop.js?v=1"></script>
 <script>
 (function(){
+  var HASH='a7a784b2e7aaca325427e7fd9a2da19eb39e2b1f03acc69e26528c1359ee1a09';
+  function sha(t){return crypto.subtle.digest('SHA-256',new TextEncoder().encode(t)).then(function(b){return Array.from(new Uint8Array(b)).map(function(x){return ('0'+x.toString(16)).slice(-2)}).join('')})}
+  var started=false;
+  function unlock(){document.getElementById('gate').style.display='none';document.getElementById('ed').style.display='block';if(!started){started=true;start()}}
+  function start(){
   SHOP.load().then(function(d){
     var rows=d.products.map(function(p){return p});
     function draw(){
@@ -136,6 +152,16 @@
     };
     draw();
   });
+  }
+  document.getElementById('gbtn').onclick=function(){
+    var v=document.getElementById('gpw').value||'';
+    sha(v).then(function(x){
+      if(x===HASH){ try{sessionStorage.setItem('shams_admin_ok',HASH)}catch(e){} unlock(); }
+      else{ document.getElementById('gerr').style.display='block'; }
+    });
+  };
+  document.getElementById('gpw').addEventListener('keydown',function(e){ if(e.key==='Enter'){ document.getElementById('gbtn').click(); } });
+  try{ if(sessionStorage.getItem('shams_admin_ok')===HASH) unlock(); }catch(e){}
 })();
 </script>
 </body>
