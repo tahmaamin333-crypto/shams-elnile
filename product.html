@@ -120,7 +120,7 @@
       '<div class="pprice">'+(p.price?SHOP.money(p.price):'السعر عند الطلب')+'</div>'+
       '<div class="qty" style="margin:10px 0"><button id="minus">−</button><input id="qty" value="1" inputmode="numeric" aria-label="الكمية"><button id="plus">+</button></div>'+
       '<div class="btns"><button class="btn g" id="add">أضف للسلة</button><a class="btn o3" target="_blank" rel="noopener" href="'+wa+'">اسأل على واتساب</a></div>'+
-      '<p class="note" style="margin-top:16px">'+ (p.supplier? 'سعر المورد: '+SHOP.esc(p.supplier)+' · ':'') +'الأسعار على سعر البنك المركزي ٥٣.٩٣ + ٥٪ وبتتأكد على واتساب قبل التنفيذ.</p>';
+      '<p class="note" style="margin-top:16px">'+ (p.supplier? SHOP.esc(p.supplier)+' · ':'') +'الأسعار على سعر البنك المركزي ٥٣.٩٣ + ٥٪ وبتتأكد على واتساب قبل التنفيذ.</p>';
     var q=document.getElementById('qty');
     document.getElementById('plus').onclick=function(){q.value=Math.max(1,+q.value+1)};
     document.getElementById('minus').onclick=function(){q.value=Math.max(1,+q.value-1)};
